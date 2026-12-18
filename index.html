@@ -68,7 +68,7 @@
         <!-- Header -->
         <div class="text-center mb-8">
             <h1 class="text-3xl md:text-4xl font-bold text-indigo-400">AI Career Research Assistant</h1>
-            <p class="text-gray-400 mt-2">Enter your goal, and I'll find effective <span class="font-semibold text-indigo-300">ChatGPT prompts</span> for you, with sources.</p>
+            <p class="text-gray-400 mt-2">Enter your goal and get <span class="font-semibold text-indigo-300">ChatGPT prompts</span> for it, with links to explore similar ones.</p>
         </div>
 
         <!-- API Key Input -->
@@ -95,7 +95,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 10l.01.01" />
                 </svg>
-                Find ChatGPT Prompts
+                Create ChatGPT Prompts
             </button>
         </div>
 
@@ -103,7 +103,7 @@
         <div id="outputSection" class="mt-8 hidden">
             <div id="loader" class="text-center">
                 <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mx-auto"></div>
-                <p class="mt-4 text-gray-300">Researching the web for the best career prompts...</p>
+                <p class="mt-4 text-gray-300">Writing prompts for your goal...</p>
             </div>
             <div id="resultsContainer" class="space-y-4">
                 <!-- Generated prompts will be inserted here -->
@@ -256,10 +256,10 @@
                         properties: {
                             title: { type: "STRING" },
                             prompt: { type: "STRING" },
-                            source: { type: "STRING" },
+                            similar_search: { type: "STRING" },
                             category: { type: "STRING" }
                         },
-                        required: ["title", "prompt", "source", "category"]
+                        required: ["title", "prompt", "similar_search", "category"]
                     }
                 }
             },
@@ -333,16 +333,13 @@
             generateBtn.classList.add('opacity-50', 'cursor-not-allowed');
 
             const metaPrompt = `
-                You are a highly intelligent AI assistant specializing in prompt engineering for ChatGPT. Your task is to help a user with their career-related goal by finding the most effective prompts specifically tailored for use with ChatGPT.
+                You are an expert in writing prompts for ChatGPT. Help a user with a career-related goal.
                 User's Goal: "${goal}"
-                Your Process:
-                1. Analyze the user's goal.
-                2. Simulate a web search for the best **ChatGPT prompts** for career development. Imagine you are browsing sites like 'PromptHero', 'FlowGPT', Reddit's r/ChatGPT, and expert blogs on ChatGPT prompt engineering.
-                3. Based on your simulated research, generate a list of 3 to 5 distinct, actionable, and powerful prompts that are structured to get the best results from ChatGPT.
-                4. For each prompt, create a short, descriptive title (e.g., "ChatGPT Career Path Analysis").
-                5. For each prompt, invent a plausible and specific source relevant to ChatGPT (e.g., "From a popular thread on r/ChatGPT," "Adapted from a 'PromptHero' career collection," "Inspired by a guide on 'Advanced ChatGPT Techniques' blog").
-                6. Categorize each prompt (e.g., 'Self-Reflection', 'Resume & Cover Letter', 'Interview Simulation', 'Career Strategy').
-                Output Format: You must return ONLY a valid JSON object following the provided schema.
+                1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT.
+                2. Give each prompt a short, descriptive title.
+                3. Give each prompt a category (e.g., 'Self-Reflection', 'Resume & Cover Letter', 'Interview Simulation', 'Career Strategy').
+                4. For each prompt, write "similar_search": a web search phrase of 3 to 8 words that helps the user find similar prompts or guides. Describe the topic only. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
+                Return ONLY a valid JSON object following the provided schema.
             `;
 
             try {
@@ -365,6 +362,9 @@
             div.textContent = value ?? '';
             return div.innerHTML;
         }
+
+        // A web search for similar prompts. It is a starting point, not the source of the prompt.
+        const similarUrl = (item) => `https://www.google.com/search?q=${encodeURIComponent(item.similar_search)}`;
 
         // --- Main Display Function ---
         function displayResults(prompts) {
@@ -393,9 +393,8 @@
                         </button>
                     </div>
                     <div class="text-xs text-gray-400 mt-3 pt-3 border-t border-gray-600">
-                        <strong>Source:</strong> 
-                        <a href="https://www.google.com/search?q=${encodeURIComponent(item.source)}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">
-                            <em>${escapeHtml(item.source)}</em>
+                        <a href="${similarUrl(item)}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">
+                            🔎 Explore similar: ${escapeHtml(item.similar_search)}
                         </a>
                     </div>
                     <div class="mt-4">
@@ -433,13 +432,13 @@
 
         downloadCsvBtn.addEventListener('click', () => {
             if (currentPrompts.length === 0) return;
-            const headers = '"title","category","prompt","source"';
+            const headers = '"title","category","prompt","similar_search"';
             const rows = currentPrompts.map(p => {
                 const title = `"${p.title.replace(/"/g, '""')}"`;
                 const category = `"${p.category.replace(/"/g, '""')}"`;
                 const prompt = `"${p.prompt.replace(/"/g, '""')}"`;
-                const source = `"${p.source.replace(/"/g, '""')}"`;
-                return [title, category, prompt, source].join(',');
+                const similar = `"${p.similar_search.replace(/"/g, '""')}"`;
+                return [title, category, prompt, similar].join(',');
             });
             const csvContent = `${headers}\n${rows.join('\n')}`;
             downloadFile('career_prompts.csv', csvContent, 'text/csv;charset=utf-8;');
@@ -454,7 +453,7 @@
 \`\`\`
 ${p.prompt}
 \`\`\`
-**Source:** [${p.source}](https://www.google.com/search?q=${encodeURIComponent(p.source)})
+**Explore similar:** [${p.similar_search}](${similarUrl(p)})
                 `.trim();
             }).join('\n\n---\n\n');
             downloadFile('career_prompts.md', mdContent, 'text/markdown;charset=utf-8;');
