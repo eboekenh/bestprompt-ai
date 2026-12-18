@@ -2,7 +2,7 @@
 
 Describe what you want to do, for example learn, write, plan or apply for a job, and get ChatGPT prompts for it. Edit a prompt, run it, explore similar ones, or export the list as CSV or Markdown. The interface is available in English and Turkish.
 
-**Live demo:** [careerpromptaiv2.netlify.app](https://careerpromptaiv2.netlify.app/) · [Video, 24 seconds](docs/demo.mp4)
+**Live demo:** [bestprompt-ai.netlify.app](https://bestprompt-ai.netlify.app/) · [Video, 24 seconds](docs/demo.mp4)
 
 ![BestPromptAI turns the goal "Learn about AI agents" into four prompts and exports them](docs/demo.gif)
 
@@ -37,4 +37,4 @@ An earlier version showed an AI-written "source" for each prompt. It looked like
 
 ## Background
 
-The project started as CareerPromptAI, for career questions only. It now works for any topic. The repository and demo address still use the old name.
+The project started as CareerPromptAI, for career questions only. It now works for any topic.
