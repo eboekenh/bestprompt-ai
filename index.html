@@ -60,34 +60,34 @@
     </style>
 <style id="_ltcss">#_ltbar{position:fixed;top:14px;right:16px;z-index:99999;display:flex;border-radius:8px;overflow:hidden;border:1.5px solid #6366f1;box-shadow:0 2px 10px rgba(0,0,0,.22);font-family:system-ui,sans-serif;}._ltb{padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;border:none;background:#f8fafc;color:#6366f1;transition:.15s;}._ltb.on{background:#6366f1;color:#fff;}._ltb:hover:not(.on){background:#ede9fe;}</style>
 </head>
-<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4">
-<div id="_ltbar"><button class="_ltb on" id="_ltbTR" onclick="_sl('tr')">TR</button><button class="_ltb" id="_ltbEN" onclick="_sl('en')">EN</button></div>
+<body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4 pt-16">
+<div id="_ltbar"><button class="_ltb" data-lang="tr" aria-label="Türkçe">TR</button><button class="_ltb" data-lang="en" aria-label="English">EN</button></div>
 
     <div class="w-full max-w-4xl mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8">
         
         <!-- Header -->
         <div class="text-center mb-8">
-            <h1 class="text-3xl md:text-4xl font-bold text-indigo-400">AI Career Research Assistant</h1>
-            <p class="text-gray-400 mt-2">Enter your goal and get <span class="font-semibold text-indigo-300">ChatGPT prompts</span> for it, with links to explore similar ones.</p>
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-400" data-i18n="heading">AI Career Research Assistant</h1>
+            <p class="text-gray-400 mt-2" data-i18n-html="subtitle">Enter your goal and get <span class="font-semibold text-indigo-300">ChatGPT prompts</span> for it, with links to explore similar ones.</p>
         </div>
 
         <!-- API Key Input -->
         <div class="mb-6">
-            <label for="apiKeyInput" class="block text-sm font-medium text-gray-300 mb-2">Gemini API Key</label>
+            <label for="apiKeyInput" class="block text-sm font-medium text-gray-300 mb-2" data-i18n="keyLabel">Gemini API Key</label>
             <div class="flex gap-2">
-                <input type="password" id="apiKeyInput" class="flex-1 bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Enter your Gemini API key" autocomplete="off" spellcheck="false">
-                <button id="saveKeyBtn" class="bg-gray-600 hover:bg-gray-500 text-white font-medium py-2 px-4 rounded-lg transition">Save</button>
-                <button id="deleteKeyBtn" class="hidden bg-gray-700 hover:bg-red-900 text-gray-300 font-medium py-2 px-4 rounded-lg border border-gray-600 transition">Delete</button>
+                <input type="password" id="apiKeyInput" class="flex-1 min-w-0 bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Enter your Gemini API key" data-i18n-placeholder="keyPlaceholder" autocomplete="off" spellcheck="false">
+                <button id="saveKeyBtn" class="bg-gray-600 hover:bg-gray-500 text-white font-medium py-2 px-4 rounded-lg transition" data-i18n="save">Save</button>
+                <button id="deleteKeyBtn" class="hidden bg-gray-700 hover:bg-red-900 text-gray-300 font-medium py-2 px-4 rounded-lg border border-gray-600 transition" data-i18n="delete">Delete</button>
             </div>
             <p id="keyStatus" class="text-xs text-gray-400 mt-1" role="status"></p>
-            <p class="text-xs text-gray-400 mt-1">You use your own key. Create one at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">Google AI Studio</a>. It is stored only in this browser and sent only to Google. Requests count towards your own Google account. Delete the key if you share this computer.</p>
+            <p class="text-xs text-gray-400 mt-1" data-i18n-html="keyHelp">You use your own key. Create one at <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">Google AI Studio</a>. It is stored only in this browser and sent only to Google. Requests count towards your own Google account. Delete the key if you share this computer.</p>
         </div>
 
         <!-- Input Form -->
         <div class="space-y-6">
             <div>
-                <label for="goal" class="block text-sm font-medium text-gray-300 mb-2">What is your career goal or question?</label>
-                <textarea id="goal" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="e.g., 'Find a new career path that matches my skills in creative writing and data analysis' or 'How to write a compelling cover letter for a project manager role?'"></textarea>
+                <label for="goal" class="block text-sm font-medium text-gray-300 mb-2" data-i18n="goalLabel">What is your career goal or question?</label>
+                <textarea id="goal" data-i18n-placeholder="goalPlaceholder" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="e.g., 'Find a new career path that matches my skills in creative writing and data analysis' or 'How to write a compelling cover letter for a project manager role?'"></textarea>
             </div>
             
             <!-- Generate Button -->
@@ -95,7 +95,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 10l.01.01" />
                 </svg>
-                Create ChatGPT Prompts
+                <span data-i18n="generate">Create ChatGPT Prompts</span>
             </button>
         </div>
 
@@ -103,20 +103,20 @@
         <div id="outputSection" class="mt-8 hidden">
             <div id="loader" class="text-center">
                 <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mx-auto"></div>
-                <p class="mt-4 text-gray-300">Writing prompts for your goal...</p>
+                <p class="mt-4 text-gray-300" data-i18n="loading">Writing prompts for your goal...</p>
             </div>
             <div id="resultsContainer" class="space-y-4">
                 <!-- Generated prompts will be inserted here -->
             </div>
              <!-- NEW: Download Section -->
             <div id="downloadSection" class="mt-6 pt-4 border-t border-gray-700 hidden">
-                <h3 class="text-lg font-semibold text-center text-gray-300 mb-3">Download Options</h3>
+                <h3 class="text-lg font-semibold text-center text-gray-300 mb-3" data-i18n="downloadTitle">Download Options</h3>
                 <div class="flex flex-col sm:flex-row gap-3">
                     <button id="downloadCsvBtn" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
-                        Download as CSV
+                        <span data-i18n="downloadCsv">Download as CSV</span>
                     </button>
                     <button id="downloadMdBtn" class="flex-1 bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
-                        Download as Markdown
+                        <span data-i18n="downloadMd">Download as Markdown</span>
                     </button>
                 </div>
             </div>
@@ -124,14 +124,14 @@
         
         <!-- Error Message Box -->
         <div id="errorBox" class="mt-4 bg-red-900 border border-red-700 text-red-300 px-4 py-3 rounded-lg relative hidden" role="alert">
-            <strong class="font-bold">Error:</strong>
+            <strong class="font-bold" data-i18n="error">Error:</strong>
             <span id="errorMessage" class="block sm:inline">Something went wrong.</span>
         </div>
 
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="toast">Prompt copied to clipboard!</div>
+    <div id="toast" class="toast" role="status"></div>
 
     <!-- AI Response Modal -->
     <div id="aiResponseModal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
@@ -147,14 +147,14 @@
                             </svg>
                         </div>
                         <div class="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
-                            <h3 class="text-lg leading-6 font-medium text-white" id="modal-title">Edit & Execute Prompt</h3>
+                            <h3 class="text-lg leading-6 font-medium text-white" id="modal-title" data-i18n="modalTitle">Edit & Execute Prompt</h3>
                             <div id="modalEditView" class="mt-4">
                                 <textarea id="modalPromptText" rows="8" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"></textarea>
                             </div>
                             <div id="modalResponseView" class="mt-4 hidden">
                                 <div id="modalLoader" class="text-center">
                                     <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-8 w-8 mx-auto"></div>
-                                    <p class="mt-2 text-sm text-gray-400">Generating answer...</p>
+                                    <p class="mt-2 text-sm text-gray-400" data-i18n="answering">Generating answer...</p>
                                 </div>
                                 <p id="modalResponse" class="text-sm text-gray-300 whitespace-pre-wrap"></p>
                             </div>
@@ -163,10 +163,10 @@
                 </div>
                 <div class="bg-gray-700 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
                     <button type="button" id="executePromptBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm">
-                        Execute Modified Prompt
+                        <span data-i18n="run">Run prompt</span>
                     </button>
                     <button type="button" id="closeModalBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-500 shadow-sm px-4 py-2 bg-gray-600 text-base font-medium text-white hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm">
-                        Close
+                        <span data-i18n="close">Close</span>
                     </button>
                 </div>
             </div>
@@ -175,6 +175,119 @@
 
 
     <script>
+        // --- Languages ---
+        const TEXTS = {
+            en: {
+                heading: "AI Career Research Assistant",
+                subtitle: "Enter your goal and get <span class=\"font-semibold text-indigo-300\">ChatGPT prompts</span> for it, with links to explore similar ones.",
+                keyLabel: "Gemini API Key",
+                keyPlaceholder: "Enter your Gemini API key",
+                save: "Save",
+                delete: "Delete",
+                keyHelp: "You use your own key. Create one at <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-indigo-400 hover:underline\">Google AI Studio</a>. It is stored only in this browser and sent only to Google. Requests count towards your own Google account. Delete the key if you share this computer.",
+                keySaved: "Key saved in this browser.",
+                keyNone: "No key saved yet.",
+                keyDeleted: "API key deleted.",
+                keyMissing: "Please enter your Gemini API key above.",
+                goalLabel: "What is your career goal or question?",
+                goalPlaceholder: "e.g., 'Find a new career path that matches my skills in creative writing and data analysis' or 'How to write a compelling cover letter for a project manager role?'",
+                goalMissing: "Please enter your career goal or question.",
+                generate: "Create ChatGPT Prompts",
+                loading: "Writing prompts for your goal...",
+                noResults: "No prompts were created. Please try a different goal.",
+                similar: "Explore similar:",
+                similarHint: "Opens a web search. The results are a starting point, not the source of this prompt.",
+                getAnswer: "Get answer from AI",
+                copyPrompt: "Copy prompt",
+                copied: "Prompt copied to clipboard!",
+                copyFailed: "Could not copy the text.",
+                promptLabel: "Prompt:",
+                downloadTitle: "Download Options",
+                downloadCsv: "Download as CSV",
+                downloadMd: "Download as Markdown",
+                error: "Error:",
+                modalTitle: "Edit and run the prompt",
+                answering: "Generating answer...",
+                run: "Run prompt",
+                close: "Close",
+                errKey: "Google did not accept this API key. Please check it, or create a new one in Google AI Studio.",
+                errQuota: "The limit of your Gemini API key is reached. Please wait a moment or check your quota in Google AI Studio.",
+                errModel: "The Gemini model of this app is not available for this key.",
+                errServer: "Google Gemini is not available at the moment. Please try again later.",
+                errOther: "Google refused the request.",
+                errNetwork: "No connection to Google Gemini. Please check your internet connection.",
+                errBlocked: "Gemini blocked this request. Please change the text.",
+                errEmpty: "Gemini sent an unreadable or empty answer. Please try again.",
+                answerLanguage: "English",
+            },
+            tr: {
+                heading: "AI Kariyer Araştırma Asistanı",
+                subtitle: "Hedefini yaz, sana uygun <span class=\"font-semibold text-indigo-300\">ChatGPT promptları</span> ve benzerlerini keşfetmen için bağlantılar al.",
+                keyLabel: "Gemini API anahtarı",
+                keyPlaceholder: "Gemini API anahtarını gir",
+                save: "Kaydet",
+                delete: "Sil",
+                keyHelp: "Kendi anahtarını kullanırsın. Anahtarı <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-indigo-400 hover:underline\">Google AI Studio</a> üzerinden oluşturabilirsin. Yalnızca bu tarayıcıda saklanır ve yalnızca Google'a gönderilir. İstekler kendi Google hesabına yazılır. Bilgisayarı başkalarıyla paylaşıyorsan anahtarı sil.",
+                keySaved: "Anahtar bu tarayıcıda kayıtlı.",
+                keyNone: "Henüz kayıtlı anahtar yok.",
+                keyDeleted: "API anahtarı silindi.",
+                keyMissing: "Lütfen yukarıya Gemini API anahtarını gir.",
+                goalLabel: "Kariyer hedefin veya sorun nedir?",
+                goalPlaceholder: "Örneğin: 'Yaratıcı yazarlık ve veri analizi becerilerime uygun yeni bir kariyer yolu bulmak' veya 'Proje yöneticisi rolü için etkili bir ön yazı nasıl yazılır?'",
+                goalMissing: "Lütfen kariyer hedefini veya sorunu yaz.",
+                generate: "ChatGPT promptları oluştur",
+                loading: "Hedefin için promptlar yazılıyor...",
+                noResults: "Prompt oluşturulamadı. Lütfen başka bir hedef dene.",
+                similar: "Benzerlerini keşfet:",
+                similarHint: "Bir web araması açar. Sonuçlar bu promptun kaynağı değil, bir başlangıç noktasıdır.",
+                getAnswer: "AI'dan cevap al",
+                copyPrompt: "Promptu kopyala",
+                copied: "Prompt panoya kopyalandı!",
+                copyFailed: "Metin kopyalanamadı.",
+                promptLabel: "Prompt:",
+                downloadTitle: "İndirme seçenekleri",
+                downloadCsv: "CSV olarak indir",
+                downloadMd: "Markdown olarak indir",
+                error: "Hata:",
+                modalTitle: "Promptu düzenle ve çalıştır",
+                answering: "Cevap hazırlanıyor...",
+                run: "Promptu çalıştır",
+                close: "Kapat",
+                errKey: "Google bu API anahtarını kabul etmedi. Anahtarı kontrol et veya Google AI Studio'da yeni bir tane oluştur.",
+                errQuota: "Gemini API anahtarının limiti doldu. Biraz bekle veya Google AI Studio'da kotanı kontrol et.",
+                errModel: "Bu uygulamanın kullandığı Gemini modeli bu anahtarla kullanılamıyor.",
+                errServer: "Google Gemini şu anda kullanılamıyor. Lütfen daha sonra tekrar dene.",
+                errOther: "Google isteği reddetti.",
+                errNetwork: "Google Gemini'ye bağlanılamadı. Lütfen internet bağlantını kontrol et.",
+                errBlocked: "Gemini bu isteği engelledi. Lütfen metni değiştir.",
+                errEmpty: "Gemini okunamayan veya boş bir cevap gönderdi. Lütfen tekrar dene.",
+                answerLanguage: "Turkish",
+            }
+        };
+        const LANG_NAME = '_l';
+
+        function readLang() {
+            let saved = null;
+            try { saved = localStorage.getItem(LANG_NAME); } catch { /* storage blocked */ }
+            if (saved in TEXTS) return saved;
+            return navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en';
+        }
+
+        let lang = readLang();
+        const t = (key) => TEXTS[lang][key];
+
+        function translatePage() {
+            document.documentElement.lang = lang;
+            document.title = t('heading');
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+            document.querySelectorAll('[data-lang]').forEach(btn => {
+                btn.classList.toggle('on', btn.dataset.lang === lang);
+                btn.setAttribute('aria-pressed', btn.dataset.lang === lang);
+            });
+        }
+
         // --- API Key Management (every visitor uses their own key) ---
         const KEY_NAME = 'gemini_api_key';
         const apiKeyInput = document.getElementById('apiKeyInput');
@@ -190,7 +303,7 @@
         function showKeyStatus() {
             const saved = readKey();
             deleteKeyBtn.classList.toggle('hidden', !saved);
-            keyStatus.textContent = saved ? 'Key saved in this browser.' : 'No key saved yet.';
+            keyStatus.textContent = t(saved ? 'keySaved' : 'keyNone');
         }
 
         function saveKey() {
@@ -205,15 +318,15 @@
         showKeyStatus();
 
         saveKeyBtn.addEventListener('click', () => {
-            if (saveKey()) showToast('API key saved in this browser.');
-            else { showError('Please enter your Gemini API key first.'); apiKeyInput.focus(); }
+            if (saveKey()) showToast(t('keySaved'));
+            else { showError(t('keyMissing')); apiKeyInput.focus(); }
         });
 
         deleteKeyBtn.addEventListener('click', () => {
             try { localStorage.removeItem(KEY_NAME); } catch { /* storage blocked */ }
             apiKeyInput.value = '';
             showKeyStatus();
-            showToast('API key deleted.');
+            showToast(t('keyDeleted'));
         });
 
         // --- DOM Elements ---
@@ -267,16 +380,16 @@
         };
 
         function describeHttpError(status, details) {
-            if (status === 401 || status === 403 || /api key/i.test(details)) return 'Google did not accept this API key. Please check it, or create a new one in Google AI Studio.';
-            if (status === 429) return 'The limit of your Gemini API key is reached. Please wait a moment or check your quota in Google AI Studio.';
-            if (status === 404) return `The model ${GEMINI_MODEL} is not available for this key.`;
-            if (status >= 500) return 'Google Gemini is not available at the moment. Please try again later.';
-            return `Google refused the request (${status}). ${details}`;
+            if (status === 401 || status === 403 || /api key/i.test(details)) return t('errKey');
+            if (status === 429) return t('errQuota');
+            if (status === 404) return t('errModel');
+            if (status >= 500) return t('errServer');
+            return `${t('errOther')} (${status}) ${details}`;
         }
 
         async function callGemini(prompt, generationConfig, retries = 3, delay = 1000) {
             const apiKey = apiKeyInput.value.trim();
-            if (!apiKey) throw new Error('Please enter your Gemini API key above.');
+            if (!apiKey) throw new Error(t('keyMissing'));
             const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig });
 
             for (let attempt = 1; ; attempt++) {
@@ -288,14 +401,14 @@
                         body
                     });
                 } catch {
-                    if (attempt >= retries) throw new Error('No connection to Google Gemini. Please check your internet connection.');
+                    if (attempt >= retries) throw new Error(t('errNetwork'));
                 }
                 if (response?.ok) {
                     const result = await response.json();
                     const text = result.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('');
                     if (text) return text;
-                    if (result.promptFeedback?.blockReason) throw new Error(`Request blocked: ${result.promptFeedback.blockReason}.`);
-                    throw new Error('Gemini sent an empty answer. Please try again.');
+                    if (result.promptFeedback?.blockReason) throw new Error(t('errBlocked'));
+                    throw new Error(t('errEmpty'));
                 }
                 // Only server errors can pass by themselves. A wrong key stays wrong.
                 if (response && (response.status < 500 || attempt >= retries)) {
@@ -314,11 +427,11 @@
         generateBtn.addEventListener('click', async () => {
             const goal = goalInput.value.trim();
             if (!goal) {
-                showError("Please enter your career goal or question.");
+                showError(t('goalMissing'));
                 return;
             }
             if (!saveKey()) {
-                showError("Please enter your Gemini API key above.");
+                showError(t('keyMissing'));
                 apiKeyInput.focus();
                 return;
             }
@@ -339,6 +452,7 @@
                 2. Give each prompt a short, descriptive title.
                 3. Give each prompt a category (e.g., 'Self-Reflection', 'Resume & Cover Letter', 'Interview Simulation', 'Career Strategy').
                 4. For each prompt, write "similar_search": a web search phrase of 3 to 8 words that helps the user find similar prompts or guides. Describe the topic only. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
+                Write the title, prompt, category and similar_search in ${t('answerLanguage')}.
                 Return ONLY a valid JSON object following the provided schema.
             `;
 
@@ -348,7 +462,7 @@
                 displayResults(resultData.prompts);
             } catch (error) {
                 console.error("Failed to generate prompts:", error);
-                showError(error instanceof SyntaxError ? 'Gemini sent an unreadable answer. Please try again.' : error.message);
+                showError(error instanceof SyntaxError ? t('errEmpty') : error.message);
             } finally {
                 loader.style.display = 'none';
                 generateBtn.disabled = false;
@@ -369,11 +483,12 @@
         // --- Main Display Function ---
         function displayResults(prompts) {
             if (!prompts || prompts.length === 0) {
-                showError("Could not find any relevant prompts. Please try a different goal.");
+                showError(t('noResults'));
                 return;
             }
             
             currentPrompts = prompts;
+            resultsContainer.innerHTML = '';
 
             prompts.forEach(item => {
                 const card = document.createElement('div');
@@ -388,18 +503,18 @@
                             <h4 class="text-lg font-semibold text-white mt-3">${escapeHtml(item.title)}</h4>
                             <p class="text-gray-300 mt-1 whitespace-pre-wrap">${escapeHtml(item.prompt)}</p>
                         </div>
-                        <button class="copy-btn bg-gray-600 hover:bg-gray-500 text-gray-300 font-bold p-2 rounded-md transition duration-200 flex-shrink-0" title="Copy Prompt">
+                        <button class="copy-btn bg-gray-600 hover:bg-gray-500 text-gray-300 font-bold p-2 rounded-md transition duration-200 flex-shrink-0" title="${t('copyPrompt')}" aria-label="${t('copyPrompt')}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" /><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2H6z" /></svg>
                         </button>
                     </div>
                     <div class="text-xs text-gray-400 mt-3 pt-3 border-t border-gray-600">
-                        <a href="${similarUrl(item)}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">
-                            🔎 Explore similar: ${escapeHtml(item.similar_search)}
+                        <a href="${similarUrl(item)}" title="${t('similarHint')}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">
+                            🔎 ${t('similar')} ${escapeHtml(item.similar_search)}
                         </a>
                     </div>
                     <div class="mt-4">
                         <button class="get-answer-btn w-full text-sm bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-2 px-3 rounded-lg transition duration-300 flex items-center justify-center">
-                            ✨ Get Answer from AI
+                            ✨ ${t('getAnswer')}
                         </button>
                     </div>
                 `;
@@ -449,11 +564,11 @@
             const mdContent = currentPrompts.map(p => {
                 return `
 ## [${p.category}] ${p.title}
-**Prompt:**
+**${t('promptLabel')}**
 \`\`\`
 ${p.prompt}
 \`\`\`
-**Explore similar:** [${p.similar_search}](${similarUrl(p)})
+**${t('similar')}** [${p.similar_search}](${similarUrl(p)})
                 `.trim();
             }).join('\n\n---\n\n');
             downloadFile('career_prompts.md', mdContent, 'text/markdown;charset=utf-8;');
@@ -497,7 +612,7 @@ ${p.prompt}
                 const answer = await getAnswerWithGemini(modifiedPrompt);
                 showModalResponse(answer);
             } catch (error) {
-                showModalResponse(`Error: Could not get an answer. ${error.message}`);
+                showModalResponse(`${t('error')} ${error.message}`);
             }
         });
 
@@ -518,10 +633,10 @@ ${p.prompt}
             textArea.select();
             try {
                 document.execCommand('copy');
-                showToast();
+                showToast(t('copied'));
             } catch (err) {
                 console.error('Fallback: Oops, unable to copy', err);
-                showError('Could not copy text.');
+                showError(t('copyFailed'));
             }
             document.body.removeChild(textArea);
         }
@@ -536,16 +651,26 @@ ${p.prompt}
         }
 
         function showToast(message) {
-            if (message) toast.textContent = message;
+            toast.textContent = message;
             toast.classList.add('show');
             setTimeout(() => {
                 toast.classList.remove('show');
-                toast.textContent = 'Prompt copied to clipboard!';
             }, 2000);
         }
 
+        // --- Language switch ---
+        document.querySelectorAll('[data-lang]').forEach(btn => btn.addEventListener('click', () => {
+            lang = btn.dataset.lang;
+            try { localStorage.setItem(LANG_NAME, lang); } catch { /* storage blocked */ }
+            translatePage();
+            showKeyStatus();
+            hideError();
+            if (currentPrompts.length) displayResults(currentPrompts);
+        }));
+        translatePage();
+
     </script>
-<script id="_ltjs">(function(){var l=localStorage.getItem('_l')||'tr';function ap(x){document.documentElement.lang=x;document.documentElement.classList.toggle('lang-en',x==='en');var bT=document.getElementById('_ltbTR'),bE=document.getElementById('_ltbEN');if(bT)bT.className='_ltb'+(x==='tr'?' on':'');if(bE)bE.className='_ltb'+(x==='en'?' on':'');document.querySelectorAll('[data-i18n]').forEach(function(e){var v=(window._i18n&&window._i18n[x]||{})[e.dataset.i18n];if(v){if((e.tagName==='INPUT'||e.tagName==='TEXTAREA')&&'placeholder'in e)e.placeholder=v;else e.innerHTML=v;}});localStorage.setItem('_l',x);}window._sl=ap;document.addEventListener('DOMContentLoaded',function(){ap(l);});})();</script>
+
 </body>
 </html>
 

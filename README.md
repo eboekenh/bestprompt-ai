@@ -1,6 +1,6 @@
 # 🧠 CareerPromptAI
 
-Enter a career goal and get ChatGPT prompts for it. Edit a prompt, run it, explore similar ones, or export the list as CSV or Markdown.
+Enter a career goal and get ChatGPT prompts for it. Edit a prompt, run it, explore similar ones, or export the list as CSV or Markdown. The interface is available in English and Turkish.
 
 **Live demo:** [careerpromptaiv2.netlify.app](https://careerpromptaiv2.netlify.app/)
 
