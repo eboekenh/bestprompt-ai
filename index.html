@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Career Research Assistant</title>
+    <title>BestPromptAI</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -67,8 +67,8 @@
         
         <!-- Header -->
         <div class="text-center mb-8">
-            <h1 class="text-3xl md:text-4xl font-bold text-indigo-400" data-i18n="heading">AI Career Research Assistant</h1>
-            <p class="text-gray-400 mt-2" data-i18n-html="subtitle">Enter your goal and get <span class="font-semibold text-indigo-300">ChatGPT prompts</span> for it, with links to explore similar ones.</p>
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-400" data-i18n="heading">BestPromptAI</h1>
+            <p class="text-gray-400 mt-2" data-i18n-html="subtitle">Describe what you want to do and get <span class="font-semibold text-indigo-300">ChatGPT prompts</span> for it, with links to explore similar ones.</p>
         </div>
 
         <!-- API Key Input -->
@@ -86,8 +86,8 @@
         <!-- Input Form -->
         <div class="space-y-6">
             <div>
-                <label for="goal" class="block text-sm font-medium text-gray-300 mb-2" data-i18n="goalLabel">What is your career goal or question?</label>
-                <textarea id="goal" data-i18n-placeholder="goalPlaceholder" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="e.g., 'Find a new career path that matches my skills in creative writing and data analysis' or 'How to write a compelling cover letter for a project manager role?'"></textarea>
+                <label for="goal" class="block text-sm font-medium text-gray-300 mb-2" data-i18n="goalLabel">What do you want to do?</label>
+                <textarea id="goal" data-i18n-placeholder="goalPlaceholder" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="e.g., 'Plan a week of quick vegetarian dinners', 'Explain fractions to a 12-year-old' or 'Prepare for a product owner interview'"></textarea>
             </div>
             
             <!-- Generate Button -->
@@ -178,8 +178,8 @@
         // --- Languages ---
         const TEXTS = {
             en: {
-                heading: "AI Career Research Assistant",
-                subtitle: "Enter your goal and get <span class=\"font-semibold text-indigo-300\">ChatGPT prompts</span> for it, with links to explore similar ones.",
+                heading: "BestPromptAI",
+                subtitle: "Describe what you want to do and get <span class=\"font-semibold text-indigo-300\">ChatGPT prompts</span> for it, with links to explore similar ones.",
                 keyLabel: "Gemini API Key",
                 keyPlaceholder: "Enter your Gemini API key",
                 save: "Save",
@@ -189,9 +189,9 @@
                 keyNone: "No key saved yet.",
                 keyDeleted: "API key deleted.",
                 keyMissing: "Please enter your Gemini API key above.",
-                goalLabel: "What is your career goal or question?",
-                goalPlaceholder: "e.g., 'Find a new career path that matches my skills in creative writing and data analysis' or 'How to write a compelling cover letter for a project manager role?'",
-                goalMissing: "Please enter your career goal or question.",
+                goalLabel: "What do you want to do?",
+                goalPlaceholder: "e.g., 'Plan a week of quick vegetarian dinners', 'Explain fractions to a 12-year-old' or 'Prepare for a product owner interview'",
+                goalMissing: "Please describe what you want to do.",
                 generate: "Create ChatGPT Prompts",
                 loading: "Writing prompts for your goal...",
                 noResults: "No prompts were created. Please try a different goal.",
@@ -221,8 +221,8 @@
                 answerLanguage: "English",
             },
             tr: {
-                heading: "AI Kariyer Araştırma Asistanı",
-                subtitle: "Hedefini yaz, sana uygun <span class=\"font-semibold text-indigo-300\">ChatGPT promptları</span> ve benzerlerini keşfetmen için bağlantılar al.",
+                heading: "BestPromptAI",
+                subtitle: "Ne yapmak istediğini yaz, sana uygun <span class=\"font-semibold text-indigo-300\">ChatGPT promptları</span> ve benzerlerini keşfetmen için bağlantılar al.",
                 keyLabel: "Gemini API anahtarı",
                 keyPlaceholder: "Gemini API anahtarını gir",
                 save: "Kaydet",
@@ -232,9 +232,9 @@
                 keyNone: "Henüz kayıtlı anahtar yok.",
                 keyDeleted: "API anahtarı silindi.",
                 keyMissing: "Lütfen yukarıya Gemini API anahtarını gir.",
-                goalLabel: "Kariyer hedefin veya sorun nedir?",
-                goalPlaceholder: "Örneğin: 'Yaratıcı yazarlık ve veri analizi becerilerime uygun yeni bir kariyer yolu bulmak' veya 'Proje yöneticisi rolü için etkili bir ön yazı nasıl yazılır?'",
-                goalMissing: "Lütfen kariyer hedefini veya sorunu yaz.",
+                goalLabel: "Ne yapmak istiyorsun?",
+                goalPlaceholder: "Örneğin: 'Bir haftalık pratik vejetaryen akşam yemeği planlamak', '12 yaşındaki bir çocuğa kesirleri anlatmak' veya 'Product Owner mülakatına hazırlanmak'",
+                goalMissing: "Lütfen ne yapmak istediğini yaz.",
                 generate: "ChatGPT promptları oluştur",
                 loading: "Hedefin için promptlar yazılıyor...",
                 noResults: "Prompt oluşturulamadı. Lütfen başka bir hedef dene.",
@@ -446,11 +446,11 @@
             generateBtn.classList.add('opacity-50', 'cursor-not-allowed');
 
             const metaPrompt = `
-                You are an expert in writing prompts for ChatGPT. Help a user with a career-related goal.
+                You are an expert in writing prompts for ChatGPT. Help a user with a goal from any area of life or work.
                 User's Goal: "${goal}"
                 1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT.
                 2. Give each prompt a short, descriptive title.
-                3. Give each prompt a category (e.g., 'Self-Reflection', 'Resume & Cover Letter', 'Interview Simulation', 'Career Strategy').
+                3. Give each prompt a category that fits the topic (e.g., 'Learning', 'Writing', 'Planning', 'Career', 'Coding').
                 4. For each prompt, write "similar_search": a web search phrase of 3 to 8 words that helps the user find similar prompts or guides. Describe the topic only. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
                 Write the title, prompt, category and similar_search in ${t('answerLanguage')}.
                 Return ONLY a valid JSON object following the provided schema.
@@ -556,7 +556,7 @@
                 return [title, category, prompt, similar].join(',');
             });
             const csvContent = `${headers}\n${rows.join('\n')}`;
-            downloadFile('career_prompts.csv', csvContent, 'text/csv;charset=utf-8;');
+            downloadFile('prompts.csv', csvContent, 'text/csv;charset=utf-8;');
         });
 
         downloadMdBtn.addEventListener('click', () => {
@@ -571,7 +571,7 @@ ${p.prompt}
 **${t('similar')}** [${p.similar_search}](${similarUrl(p)})
                 `.trim();
             }).join('\n\n---\n\n');
-            downloadFile('career_prompts.md', mdContent, 'text/markdown;charset=utf-8;');
+            downloadFile('prompts.md', mdContent, 'text/markdown;charset=utf-8;');
         });
 
         // --- Modal Control Functions ---
