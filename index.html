@@ -205,8 +205,10 @@
                 generate: "Create ChatGPT Prompts",
                 loading: "Writing prompts for your goal...",
                 noResults: "No prompts were created. Please try a different goal.",
-                similar: "Explore similar:",
-                similarHint: "Opens a web search. The results are a starting point, not the source of this prompt.",
+                similar: "Similar on the internet:",
+                similarForum: "Reddit discussions",
+                similarWeb: "Similar prompts",
+                similarHint: "Opens a Google search for real pages on this topic. They are similar, not the source of this prompt.",
                 getAnswer: "Get answer from AI",
                 copyPrompt: "Copy prompt",
                 copied: "Prompt copied to clipboard!",
@@ -248,8 +250,10 @@
                 generate: "ChatGPT promptları oluştur",
                 loading: "Hedefin için promptlar yazılıyor...",
                 noResults: "Prompt oluşturulamadı. Lütfen başka bir hedef dene.",
-                similar: "Benzerlerini keşfet:",
-                similarHint: "Bir web araması açar. Sonuçlar bu promptun kaynağı değil, bir başlangıç noktasıdır.",
+                similar: "İnternetteki benzerleri:",
+                similarForum: "Reddit'te konuşulanlar",
+                similarWeb: "Benzer promptlar",
+                similarHint: "Bu konudaki gerçek sayfalar için Google araması açar. Sonuçlar benzer sayfalardır, bu promptun kaynağı değildir.",
                 getAnswer: "AI'dan cevap al",
                 copyPrompt: "Promptu kopyala",
                 copied: "Prompt panoya kopyalandı!",
@@ -461,8 +465,8 @@
                 1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT.
                 2. Give each prompt a short, descriptive title.
                 3. Give each prompt a category that fits the topic (e.g., 'Learning', 'Writing', 'Planning', 'Career', 'Coding').
-                4. For each prompt, write "similar_search": a web search phrase of 3 to 8 words that helps the user find similar prompts or guides. Describe the topic only. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
-                Write the title, prompt, category and similar_search in ${t('answerLanguage')}.
+                4. For each prompt, write "similar_search": the topic in 2 to 4 plain English keywords, for example "learn AI agents". It is used to search forums and prompt collections. Do not add the words ChatGPT or prompt. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
+                Write the title, prompt and category in ${t('answerLanguage')}. Write similar_search in English, because most forum posts about prompts are in English.
                 Return ONLY a valid JSON object following the provided schema.
             `;
 
@@ -519,8 +523,12 @@
             return div.innerHTML;
         }
 
-        // A web search for similar prompts. It is a starting point, not the source of the prompt.
-        const similarUrl = (item) => `https://www.google.com/search?q=${encodeURIComponent(item.similar_search)}`;
+        // Web searches for similar prompts: real forum threads and prompt collections, not the source of the prompt.
+        const searchUrl = (query) => `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+        const similarLinks = (item) => [
+            { icon: '💬', label: t('similarForum'), url: searchUrl(`${item.similar_search} ChatGPT prompt site:reddit.com`) },
+            { icon: '🔎', label: t('similarWeb'), url: searchUrl(`${item.similar_search} ChatGPT prompt examples`) },
+        ];
 
         // --- Main Display Function ---
         function displayResults(prompts) {
@@ -550,9 +558,10 @@
                         </button>
                     </div>
                     <div class="text-xs text-gray-400 mt-3 pt-3 border-t border-gray-600">
-                        <a href="${similarUrl(item)}" title="${t('similarHint')}" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">
-                            🔎 ${t('similar')} ${escapeHtml(item.similar_search)}
-                        </a>
+                        <p>${t('similar')} ${escapeHtml(item.similar_search)}</p>
+                        <p class="flex flex-wrap gap-x-4">
+                            ${similarLinks(item).map(link => `<a href="${link.url}" title="${t('similarHint')}" target="_blank" rel="noopener noreferrer" class="inline-block py-2 text-sm text-indigo-400 hover:underline">${link.icon} ${link.label}</a>`).join('')}
+                        </p>
                     </div>
                     <div class="mt-4">
                         <button class="get-answer-btn w-full text-sm bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-2 px-3 rounded-lg transition duration-300 flex items-center justify-center">
@@ -610,7 +619,7 @@
 \`\`\`
 ${p.prompt}
 \`\`\`
-**${t('similar')}** [${p.similar_search}](${similarUrl(p)})
+**${t('similar')}** ${similarLinks(p).map(link => `[${link.label}](${link.url})`).join(' · ')}
                 `.trim();
             }).join('\n\n---\n\n');
             downloadFile('prompts.md', mdContent, 'text/markdown;charset=utf-8;');

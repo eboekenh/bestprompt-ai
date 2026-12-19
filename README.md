@@ -29,11 +29,9 @@ Open `index.html` in a browser. Nothing has to be installed.
 
 HTML · JavaScript · Tailwind CSS · Gemini API (`gemini-3.6-flash`, set in `index.html`)
 
-## How "Explore similar" works
+## How the similar prompts work
 
-The prompts are written by the AI, not collected from the web. For each prompt the AI suggests a search phrase, and the link opens a normal web search with it. The results are a starting point for your own research, not the source of the prompt.
-
-An earlier version showed an AI-written "source" for each prompt. It looked like a citation but was not checked, so it was replaced.
+The prompts are written by the AI, not collected from the web. Each prompt comes with two links that open a Google search on its topic: one for Reddit discussions and one for similar prompts on the web. The results are real pages on the same topic, not the source of the prompt.
 
 ## Background
 
