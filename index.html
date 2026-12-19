@@ -78,7 +78,7 @@
         <!-- Header -->
         <div class="text-center mb-8">
             <h1 class="text-3xl md:text-4xl font-bold text-indigo-400" data-i18n="heading">BestPromptAI</h1>
-            <p class="text-gray-400 mt-2" data-i18n-html="subtitle">Describe what you want to do and get <span class="font-semibold text-indigo-300">ChatGPT prompts</span> for it, with links to explore similar ones.</p>
+            <p class="text-gray-400 mt-2" data-i18n-html="subtitle">Your <span class="font-semibold text-indigo-300">AI prompt engineer</span>: describe your goal, get prompts with a short explanation, and see where similar ones are discussed.</p>
         </div>
 
         <!-- API Key Input -->
@@ -189,7 +189,7 @@
         const TEXTS = {
             en: {
                 heading: "BestPromptAI",
-                subtitle: "Describe what you want to do and get <span class=\"font-semibold text-indigo-300\">ChatGPT prompts</span> for it, with links to explore similar ones.",
+                subtitle: "Your <span class=\"font-semibold text-indigo-300\">AI prompt engineer</span>: describe your goal, get prompts with a short explanation, and see where similar ones are discussed.",
                 keyLabel: "Gemini API Key",
                 keyPlaceholder: "Enter your Gemini API key",
                 save: "Save",
@@ -208,6 +208,8 @@
                 similar: "Similar on the internet:",
                 similarForum: "Reddit discussions",
                 similarWeb: "Similar prompts",
+                similarGuides: "Guides",
+                whyLabel: "Why it works:",
                 similarHint: "Opens a Google search for real pages on this topic. They are similar, not the source of this prompt.",
                 getAnswer: "Get answer from AI",
                 copyPrompt: "Copy prompt",
@@ -234,7 +236,7 @@
             },
             tr: {
                 heading: "BestPromptAI",
-                subtitle: "Ne yapmak istediğini yaz, sana uygun <span class=\"font-semibold text-indigo-300\">ChatGPT promptları</span> ve benzerlerini keşfetmen için bağlantılar al.",
+                subtitle: "<span class=\"font-semibold text-indigo-300\">AI prompt engineer'ın</span>: hedefini yaz, promptunu hazırlasın, neden işe yaradığını açıklasın ve seni konuşulduğu yerlere yönlendirsin.",
                 keyLabel: "Gemini API anahtarı",
                 keyPlaceholder: "Gemini API anahtarını gir",
                 save: "Kaydet",
@@ -253,6 +255,8 @@
                 similar: "İnternetteki benzerleri:",
                 similarForum: "Reddit'te konuşulanlar",
                 similarWeb: "Benzer promptlar",
+                similarGuides: "Rehberler",
+                whyLabel: "Neden işe yarar:",
                 similarHint: "Bu konudaki gerçek sayfalar için Google araması açar. Sonuçlar benzer sayfalardır, bu promptun kaynağı değildir.",
                 getAnswer: "AI'dan cevap al",
                 copyPrompt: "Promptu kopyala",
@@ -383,10 +387,11 @@
                         properties: {
                             title: { type: "STRING" },
                             prompt: { type: "STRING" },
+                            why: { type: "STRING" },
                             similar_search: { type: "STRING" },
                             category: { type: "STRING" }
                         },
-                        required: ["title", "prompt", "similar_search", "category"]
+                        required: ["title", "prompt", "why", "similar_search", "category"]
                     }
                 }
             },
@@ -460,13 +465,14 @@
             generateBtn.classList.add('opacity-50', 'cursor-not-allowed');
 
             const metaPrompt = `
-                You are an expert in writing prompts for ChatGPT. Help a user with a goal from any area of life or work.
+                You are an experienced prompt engineer for ChatGPT. Write prompts for a user with a goal from any area of life or work.
                 User's Goal: "${goal}"
-                1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT.
+                1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT. Give each one a role, the context, a clear task and the expected answer format. Use [square brackets] for details that only the user knows.
                 2. Give each prompt a short, descriptive title.
                 3. Give each prompt a category that fits the topic (e.g., 'Learning', 'Writing', 'Planning', 'Career', 'Coding').
-                4. For each prompt, write "similar_search": the topic in 2 to 4 plain English keywords, for example "learn AI agents". It is used to search forums and prompt collections. Do not add the words ChatGPT or prompt. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
-                Write the title, prompt and category in ${t('answerLanguage')}. Write similar_search in English, because most forum posts about prompts are in English.
+                4. For each prompt, write "why": one plain sentence of at most 25 words that names the prompt technique used and why it helps with this goal.
+                5. For each prompt, write "similar_search": the topic in 2 to 4 plain English keywords, for example "learn AI agents". It is used to search forums and prompt collections. Do not add the words ChatGPT or prompt. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
+                Write the title, prompt, category and why in ${t('answerLanguage')}. Write similar_search in English, because most forum posts about prompts are in English.
                 Return ONLY a valid JSON object following the provided schema.
             `;
 
@@ -528,6 +534,7 @@
         const similarLinks = (item) => [
             { icon: '💬', label: t('similarForum'), url: searchUrl(`${item.similar_search} ChatGPT prompt site:reddit.com`) },
             { icon: '🔎', label: t('similarWeb'), url: searchUrl(`${item.similar_search} ChatGPT prompt examples`) },
+            { icon: '📘', label: t('similarGuides'), url: searchUrl(`${item.similar_search} ChatGPT prompting guide`) },
         ];
 
         // --- Main Display Function ---
@@ -552,6 +559,7 @@
                             </span>
                             <h4 class="text-lg font-semibold text-white mt-3">${escapeHtml(item.title)}</h4>
                             <p class="text-gray-300 mt-1 whitespace-pre-wrap">${escapeHtml(item.prompt)}</p>
+                            <p class="text-sm text-gray-400 mt-3"><span class="font-semibold text-indigo-300">💡 ${t('whyLabel')}</span> ${escapeHtml(item.why)}</p>
                         </div>
                         <button class="copy-btn bg-gray-600 hover:bg-gray-500 text-gray-300 font-bold p-2 rounded-md transition duration-200 flex-shrink-0" title="${t('copyPrompt')}" aria-label="${t('copyPrompt')}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" /><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2H6z" /></svg>
@@ -598,13 +606,14 @@
 
         downloadCsvBtn.addEventListener('click', () => {
             if (currentPrompts.length === 0) return;
-            const headers = '"title","category","prompt","similar_search"';
+            const headers = '"title","category","prompt","why","similar_search"';
             const rows = currentPrompts.map(p => {
                 const title = `"${p.title.replace(/"/g, '""')}"`;
                 const category = `"${p.category.replace(/"/g, '""')}"`;
                 const prompt = `"${p.prompt.replace(/"/g, '""')}"`;
+                const why = `"${p.why.replace(/"/g, '""')}"`;
                 const similar = `"${p.similar_search.replace(/"/g, '""')}"`;
-                return [title, category, prompt, similar].join(',');
+                return [title, category, prompt, why, similar].join(',');
             });
             const csvContent = `${headers}\n${rows.join('\n')}`;
             downloadFile('prompts.csv', csvContent, 'text/csv;charset=utf-8;');
@@ -619,6 +628,8 @@
 \`\`\`
 ${p.prompt}
 \`\`\`
+**${t('whyLabel')}** ${p.why}
+
 **${t('similar')}** ${similarLinks(p).map(link => `[${link.label}](${link.url})`).join(' · ')}
                 `.trim();
             }).join('\n\n---\n\n');
