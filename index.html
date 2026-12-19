@@ -467,7 +467,7 @@
             const metaPrompt = `
                 You are an experienced prompt engineer for ChatGPT. Write prompts for a user with a goal from any area of life or work.
                 User's Goal: "${goal}"
-                1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT. Give each one a role, the context, a clear task and the expected answer format. Use [square brackets] for details that only the user knows.
+                1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT. Work out the best expert role, the context, a clear task and the answer format from the goal yourself and write them into the prompt. Each prompt must be complete and ready to send: never use placeholders, blanks or square brackets, and never ask the user to fill something in. If a detail is missing, choose a sensible assumption that fits the goal, or tell ChatGPT to ask for it. Do not invent personal facts about the user.
                 2. Give each prompt a short, descriptive title.
                 3. Give each prompt a category that fits the topic (e.g., 'Learning', 'Writing', 'Planning', 'Career', 'Coding').
                 4. For each prompt, write "why": one plain sentence of at most 25 words that names the prompt technique used and why it helps with this goal.

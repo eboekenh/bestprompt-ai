@@ -10,7 +10,7 @@ BestPromptAI works like a prompt engineer: it turns a goal, written in plain wor
 
 ## 2. What I built
 
-- **Prompts for a goal:** 3 to 5 prompts with a role, context, task and answer format.
+- **Prompts for a goal:** 3 to 5 prompts that are ready to send. The role, context, task and answer format are derived from the goal, so there is nothing to fill in.
 - **Why it works:** one sentence per prompt, so users also learn how to write prompts.
 - **Edit and run:** a prompt can be changed and answered inside the app.
 - **Similar on the internet:** each prompt links to Reddit discussions, similar prompts and guides.
