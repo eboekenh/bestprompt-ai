@@ -1,6 +1,6 @@
 # 🧠 BestPromptAI
 
-Describe what you want to do, for example learn, write, plan or apply for a job, and get ChatGPT prompts for it. Edit a prompt, run it, explore similar ones, or export the list as CSV or Markdown. The interface is available in English and Turkish.
+Your AI prompt engineer. Describe what you want to do, for example learn, write, plan or apply for a job. The app writes ChatGPT prompts for it, explains why each one works, and links to places where similar prompts are discussed. Edit a prompt, run it, or export the list as CSV or Markdown. The interface is available in English and Turkish.
 
 **Live demo:** [bestprompt-ai.netlify.app](https://bestprompt-ai.netlify.app/) · [Video, 24 seconds](docs/demo.mp4)
 
@@ -31,7 +31,9 @@ HTML · JavaScript · Tailwind CSS · Gemini API (`gemini-3.6-flash`, set in `in
 
 ## How the similar prompts work
 
-The prompts are written by the AI, not collected from the web. Each prompt comes with two links that open a Google search on its topic: one for Reddit discussions and one for similar prompts on the web. The results are real pages on the same topic, not the source of the prompt.
+The prompts are written by the AI, not collected from the web. Each prompt comes with three links that open a Google search on its topic: Reddit discussions, similar prompts and guides. The results are real pages on the same topic, not the source of the prompt.
+
+Why the app does not search the web by itself, and which other decisions were made, is described in the [project report](docs/PROJECT_REPORT.md).
 
 ## Background
 
