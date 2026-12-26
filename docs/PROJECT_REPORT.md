@@ -14,6 +14,7 @@ BestPromptAI works like a prompt engineer: it turns a goal, written in plain wor
 - **Why it works:** one sentence per prompt, so users also learn how to write prompts.
 - **Technique explained:** the main technique of each prompt opens a short explanation and a link to a guide.
 - **Edit and run:** a prompt can be changed and answered inside the app.
+- **Copy:** a labelled button copies the prompt or the answer and confirms it.
 - **Similar on the internet:** each prompt links to Reddit discussions, similar prompts and guides.
 - **Export:** CSV and Markdown.
 - **Two languages:** English and Turkish.

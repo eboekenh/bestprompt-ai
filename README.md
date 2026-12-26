@@ -39,6 +39,10 @@ Why the app does not search the web by itself, and which other decisions were ma
 
 Each prompt shows the technique it mainly uses, for example role prompting or chain of thought. A tap on the name opens a short explanation in plain words and a link to a guide. The AI only picks from a fixed list of nine techniques. The explanations and links are part of the app, so they are not made up.
 
+## User feedback
+
+Feedback is turned into user stories with acceptance criteria. See [user feedback and user stories](docs/USER_FEEDBACK.md).
+
 ## Background
 
 The project started as CareerPromptAI, for career questions only. It now works for any topic.
