@@ -2,9 +2,9 @@
 
 This page shows how feedback becomes a change in BestPromptAI: feedback, user story, acceptance criteria, check, acceptance.
 
-**Source:** Ecem Bökenheide, product owner of the app, while using it on a phone on 26 December 2026. It is feedback from own use, not from a study with other users.
+**Source:** a person from the target group, using the app on a phone on 26 December 2026. This person is also the product owner (internal testing, "dogfooding"). Feedback from external users is the next step.
 
-**User in the stories:** a person who uses ChatGPT for everyday or work goals and has no prompt engineering knowledge.
+**Target group:** people who use ChatGPT for everyday or work goals and are not prompt engineers.
 
 ## Overview
 
