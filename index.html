@@ -57,6 +57,7 @@
         .modal-content {
             transition: transform 0.3s ease;
         }
+        button.copied, button.copied:hover { background-color: #047857; border-color: #047857; }
         .technique summary { list-style: none; }
         .technique summary::-webkit-details-marker { display: none; }
         .technique[open] .technique-open { display: none; }
@@ -178,6 +179,7 @@
                     <button type="button" id="executePromptBtn" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:ml-3 sm:w-auto sm:text-sm">
                         <span data-i18n="run">Run prompt</span>
                     </button>
+                    <button type="button" id="modalCopyBtn" class="mt-3 w-full inline-flex items-center justify-center gap-2 rounded-md border border-gray-500 shadow-sm px-4 py-2 bg-gray-600 text-base font-medium text-white hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm"></button>
                     <button type="button" id="closeModalBtn" class="mt-3 w-full inline-flex justify-center rounded-md border border-gray-500 shadow-sm px-4 py-2 bg-gray-600 text-base font-medium text-white hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:w-auto sm:text-sm">
                         <span data-i18n="close">Close</span>
                     </button>
@@ -219,8 +221,9 @@
                 similarHint: "Opens a Google search for real pages on this topic. They are similar, not the source of this prompt.",
                 getAnswer: "Get answer from AI",
                 copyPrompt: "Copy prompt",
-                copied: "Prompt copied to clipboard!",
-                copyFailed: "Could not copy the text.",
+                copyAnswer: "Copy answer",
+                copied: "Copied",
+                copyFailed: "Could not copy",
                 promptLabel: "Prompt:",
                 downloadTitle: "Download Options",
                 downloadCsv: "Download as CSV",
@@ -269,8 +272,9 @@
                 similarHint: "Bu konudaki gerçek sayfalar için Google araması açar. Sonuçlar benzer sayfalardır, bu promptun kaynağı değildir.",
                 getAnswer: "AI'dan cevap al",
                 copyPrompt: "Promptu kopyala",
-                copied: "Prompt panoya kopyalandı!",
-                copyFailed: "Metin kopyalanamadı.",
+                copyAnswer: "Cevabı kopyala",
+                copied: "Kopyalandı",
+                copyFailed: "Kopyalanamadı",
                 promptLabel: "Prompt:",
                 downloadTitle: "İndirme seçenekleri",
                 downloadCsv: "CSV olarak indir",
@@ -433,6 +437,7 @@
         const modalLoader = document.getElementById('modalLoader');
         const modalResponse = document.getElementById('modalResponse');
         const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalCopyBtn = document.getElementById('modalCopyBtn');
         const executePromptBtn = document.getElementById('executePromptBtn');
         
         let currentPrompts = []; // To store the latest results for download
@@ -633,20 +638,16 @@ ${Object.entries(TECHNIQUES).map(([id, technique]) => `                   - ${id
                 card.className = 'prompt-card bg-gray-700 rounded-lg p-4 border border-gray-600';
                 
                 card.innerHTML = `
-                    <div class="flex justify-between items-start">
-                        <div class="flex-1 mr-2">
-                            <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-indigo-300 bg-indigo-900">
-                                ${escapeHtml(item.category)}
-                            </span>
-                            <h4 class="text-lg font-semibold text-white mt-3">${escapeHtml(item.title)}</h4>
-                            <p class="text-gray-300 mt-1 whitespace-pre-wrap">${escapeHtml(item.prompt)}</p>
-                            <p class="text-sm text-gray-400 mt-3"><span class="font-semibold text-indigo-300">💡 ${t('whyLabel')}</span> ${escapeHtml(item.why)}</p>
-                            ${techniqueInfo(item)}
-                        </div>
-                        <button class="copy-btn bg-gray-600 hover:bg-gray-500 text-gray-300 font-bold p-2 rounded-md transition duration-200 flex-shrink-0" title="${t('copyPrompt')}" aria-label="${t('copyPrompt')}">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" /><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2H6z" /></svg>
-                        </button>
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-indigo-300 bg-indigo-900">
+                            ${escapeHtml(item.category)}
+                        </span>
+                        <button type="button" class="copy-btn inline-flex items-center gap-2 bg-gray-600 hover:bg-gray-500 border border-gray-500 text-white text-sm font-semibold py-2 px-3 rounded-md transition duration-200">${copyButtonContent('copyPrompt')}</button>
                     </div>
+                    <h4 class="text-lg font-semibold text-white mt-3">${escapeHtml(item.title)}</h4>
+                    <p class="text-gray-300 mt-1 whitespace-pre-wrap">${escapeHtml(item.prompt)}</p>
+                    <p class="text-sm text-gray-400 mt-3"><span class="font-semibold text-indigo-300">💡 ${t('whyLabel')}</span> ${escapeHtml(item.why)}</p>
+                    ${techniqueInfo(item)}
                     <div class="text-xs text-gray-400 mt-3 pt-3 border-t border-gray-600">
                         <p>${t('similar')} ${escapeHtml(item.similar_search)}</p>
                         <p class="flex flex-wrap gap-x-4">
@@ -661,8 +662,7 @@ ${Object.entries(TECHNIQUES).map(([id, technique]) => `                   - ${id
                 `;
                 
                 card.querySelector('.copy-btn').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    copyToClipboard(item.prompt);
+                    copyWithFeedback(e.currentTarget, 'copyPrompt', item.prompt);
                 });
                 
                 card.querySelector('.get-answer-btn').addEventListener('click', () => {
@@ -721,7 +721,25 @@ ${technique ? `\n**${t('techniqueLabel')}** ${technique.name}. ${technique.text}
         });
 
         // --- Modal Control Functions ---
+        let modalRun = 0;      // A late answer must not appear in a window that was opened for another prompt.
+        let modalAnswer = '';  // The answer as Gemini sent it. Empty while waiting and after an error.
+
+        // The same button copies the edited prompt first and the answer as soon as it is there.
+        function showModalCopyButton(key) {
+            modalCopyBtn.classList.toggle('hidden', !key);
+            modalCopyBtn.dataset.copy = key || '';
+            if (key) modalCopyBtn.innerHTML = copyButtonContent(key);
+        }
+
+        modalCopyBtn.addEventListener('click', () => {
+            if (modalCopyBtn.dataset.copy === 'copyAnswer') copyWithFeedback(modalCopyBtn, 'copyAnswer', modalAnswer, modalResponse.innerHTML);
+            else copyWithFeedback(modalCopyBtn, 'copyPrompt', modalPromptText.value);
+        });
+
         function openModal(promptText) {
+            modalRun++;
+            modalAnswer = '';
+            showModalCopyButton('copyPrompt');
             modalEditView.classList.remove('hidden');
             executePromptBtn.classList.remove('hidden');
             modalResponseView.classList.add('hidden');
@@ -753,11 +771,17 @@ ${technique ? `\n**${t('techniqueLabel')}** ${technique.name}. ${technique.text}
             modalResponseView.classList.remove('hidden');
             modalLoader.style.display = 'block';
             modalResponse.textContent = '';
+            showModalCopyButton(null);
+            const run = ++modalRun;
             
             try {
                 const answer = await getAnswerWithGemini(modifiedPrompt);
+                if (run !== modalRun) return;
+                modalAnswer = answer;
                 showModalResponse(answer);
+                showModalCopyButton('copyAnswer');
             } catch (error) {
+                if (run !== modalRun) return;
                 showModalResponse(`${t('error')} ${error.message}`);
             }
         });
@@ -772,19 +796,46 @@ ${technique ? `\n**${t('techniqueLabel')}** ${technique.name}. ${technique.text}
         modalBackdrop.addEventListener('click', closeModal);
 
         // --- Utility Functions ---
-        function copyToClipboard(text) {
+        const COPY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>';
+        const copyButtonContent = (key) => `${COPY_ICON}<span aria-live="polite">${t(key)}</span>`;
+
+        // Shows the result on the button itself, because that is where the user is looking.
+        async function copyWithFeedback(button, key, text, html) {
+            const ok = await copyToClipboard(text, html);
+            // The button may have got another job while the browser was copying.
+            if (button.dataset.copy && button.dataset.copy !== key) return;
+            const label = button.querySelector('span');
+            label.textContent = ok ? `✓ ${t('copied')}` : t('copyFailed');
+            button.classList.toggle('copied', ok);
+            clearTimeout(button.resetTimer);
+            button.resetTimer = setTimeout(() => {
+                button.classList.remove('copied');
+                if (label.isConnected) label.textContent = t(key);
+            }, 2000);
+        }
+
+        // With html, programs such as Word or Gmail keep headings and lists. Plain text fields get the text.
+        async function copyToClipboard(text, html) {
+            try {
+                if (html && window.ClipboardItem) {
+                    await navigator.clipboard.write([new ClipboardItem({
+                        'text/plain': new Blob([text], { type: 'text/plain' }),
+                        'text/html': new Blob([html], { type: 'text/html' })
+                    })]);
+                } else {
+                    await navigator.clipboard.writeText(text);
+                }
+                return true;
+            } catch { /* older browser or no permission: use the old way */ }
             const textArea = document.createElement('textarea');
             textArea.value = text;
+            textArea.style.position = 'fixed';
             document.body.appendChild(textArea);
             textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast(t('copied'));
-            } catch (err) {
-                console.error('Fallback: Oops, unable to copy', err);
-                showError(t('copyFailed'));
-            }
-            document.body.removeChild(textArea);
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch { /* not supported */ }
+            textArea.remove();
+            return ok;
         }
 
         function showError(message) {
