@@ -57,6 +57,9 @@
         .modal-content {
             transition: transform 0.3s ease;
         }
+        .technique summary { list-style: none; }
+        .technique summary::-webkit-details-marker { display: none; }
+        .technique[open] .technique-open { display: none; }
         .answer { line-height: 1.6; overflow-wrap: anywhere; }
         .answer > * + * { margin-top: 0.75rem; }
         .answer h4 { color: #fff; font-weight: 600; font-size: 1rem; margin-top: 1.25rem; }
@@ -210,6 +213,9 @@
                 similarWeb: "Similar prompts",
                 similarGuides: "Guides",
                 whyLabel: "Why it works:",
+                techniqueLabel: "Technique:",
+                techniqueOpen: "What is this?",
+                techniqueGuide: "Read the guide",
                 similarHint: "Opens a Google search for real pages on this topic. They are similar, not the source of this prompt.",
                 getAnswer: "Get answer from AI",
                 copyPrompt: "Copy prompt",
@@ -257,6 +263,9 @@
                 similarWeb: "Benzer promptlar",
                 similarGuides: "Rehberler",
                 whyLabel: "Neden işe yarar:",
+                techniqueLabel: "Teknik:",
+                techniqueOpen: "Bu ne demek?",
+                techniqueGuide: "Rehberi oku",
                 similarHint: "Bu konudaki gerçek sayfalar için Google araması açar. Sonuçlar benzer sayfalardır, bu promptun kaynağı değildir.",
                 getAnswer: "AI'dan cevap al",
                 copyPrompt: "Promptu kopyala",
@@ -282,6 +291,61 @@
                 answerLanguage: "Turkish",
             }
         };
+        // --- Prompt techniques ---
+        // The model may only pick an id from this list. Explanations and links are fixed,
+        // so it cannot invent a technique or a broken address. "en" marks a guide without a Turkish version.
+        const GUIDE = 'https://www.promptingguide.ai';
+        const TECHNIQUES = {
+            role: {
+                use: 'the expert role is what shapes the answer most',
+                en: { name: "Role prompting", text: "The prompt tells the AI who it should be, for example a nutritionist or a recruiter. The answer then uses the knowledge, focus and tone of that role.", url: "https://learnprompting.org/docs/basics/roles" },
+                tr: { name: "Rol verme (role prompting)", text: "Prompt, AI'ya kim gibi davranacağını söyler, örneğin bir diyetisyen veya işe alım uzmanı. Cevap da o rolün bilgisine, bakış açısına ve diline göre şekillenir.", url: "https://learnprompting.org/docs/basics/roles", en: true }
+            },
+            few_shot: {
+                use: 'the prompt contains one or more written examples of the wanted result',
+                en: { name: "Few-shot prompting", text: "The prompt shows one or more examples of the result you want. The AI copies their pattern, so you do not have to describe it in detail.", url: `${GUIDE}/techniques/fewshot` },
+                tr: { name: "Örnek gösterme (few-shot)", text: "Prompt, istenen sonucun bir veya birkaç örneğini içerir. AI bu örneklerin kalıbını izler, böylece her şeyi uzun uzun tarif etmen gerekmez.", url: `${GUIDE}/tr/techniques/fewshot` }
+            },
+            chain_of_thought: {
+                use: 'the prompt asks to reason step by step before the final answer',
+                en: { name: "Chain of thought", text: "The prompt asks the AI to work through the problem step by step before it gives the final answer. This helps with calculations, comparisons and decisions.", url: `${GUIDE}/techniques/cot` },
+                tr: { name: "Adım adım düşünme (chain of thought)", text: "Prompt, AI'dan sonucu vermeden önce konuyu adım adım düşünmesini ister. Hesaplama, karşılaştırma ve karar verme gibi işlerde yardımcı olur.", url: `${GUIDE}/tr/techniques/cot` }
+            },
+            task_breakdown: {
+                use: 'the prompt splits a large task into ordered parts or phases',
+                en: { name: "Task breakdown", text: "The prompt splits a big task into smaller parts with a clear order. Each part gets more attention and nothing important is skipped.", url: "https://learnprompting.org/docs/advanced/decomposition/introduction" },
+                tr: { name: "Görevi parçalara bölme", text: "Prompt, büyük bir işi sırası belli küçük parçalara ayırır. Her parçaya daha çok özen gösterilir ve önemli bir şey atlanmaz.", url: "https://learnprompting.org/docs/advanced/decomposition/introduction", en: true }
+            },
+            clarifying_questions: {
+                use: 'the prompt tells ChatGPT to ask the user questions first or to interview the user',
+                en: { name: "Questions first (flipped interaction)", text: "The roles are switched: the AI asks you questions first and answers afterwards. The result fits your situation because it is not based on guesses.", url: "https://www.vanderbilt.edu/generative-ai/prompt-patterns/" },
+                tr: { name: "Önce soru sordurma (flipped interaction)", text: "Roller değişir: önce AI sana soru sorar, sonra cevap verir. Sonuç tahmine dayanmadığı için senin durumuna daha iyi uyar.", url: "https://www.vanderbilt.edu/generative-ai/prompt-patterns/", en: true }
+            },
+            output_format: {
+                use: 'a fixed answer format such as a table, checklist or template matters most',
+                en: { name: "Output format", text: "The prompt says what the answer should look like, for example a table, a checklist or five short points. You get something you can use right away.", url: `${GUIDE}/introduction/elements` },
+                tr: { name: "Çıktı biçimi belirleme", text: "Prompt, cevabın nasıl görüneceğini söyler, örneğin tablo, kontrol listesi veya beş kısa madde. Böylece hemen kullanabileceğin bir sonuç alırsın.", url: `${GUIDE}/tr/introduction/elements` }
+            },
+            specific_instructions: {
+                use: 'precise context, audience, limits or length matter most',
+                en: { name: "Specific instructions", text: "The prompt gives exact details such as audience, length, limits and context. The less the AI has to guess, the closer the answer is to what you need.", url: `${GUIDE}/introduction/tips` },
+                tr: { name: "Net ve ayrıntılı talimat", text: "Prompt; hedef kitle, uzunluk, sınırlar ve bağlam gibi ayrıntıları açıkça verir. AI ne kadar az tahmin ederse cevap ihtiyacına o kadar yakın olur.", url: `${GUIDE}/tr/introduction/tips` }
+            },
+            self_review: {
+                use: 'the prompt asks to check or criticise its own draft and improve it',
+                en: { name: "Self-review (self-refine)", text: "The prompt asks the AI to write a draft, check it critically and then improve it. Weak points are found before you see the result.", url: "https://learnprompting.org/docs/advanced/self_criticism/self_refine" },
+                tr: { name: "Kendini kontrol ettirme (self-refine)", text: "Prompt, AI'dan önce bir taslak yazmasını, onu eleştirel gözle incelemesini ve sonra iyileştirmesini ister. Zayıf noktalar sen görmeden düzeltilir.", url: "https://learnprompting.org/docs/advanced/self_criticism/self_refine", en: true }
+            },
+            meta_prompting: {
+                use: 'the prompt gives an abstract, reusable structure for a whole type of task instead of its content',
+                en: { name: "Meta prompting", text: "The prompt describes the structure of a good answer, like an empty form, instead of its content. The same pattern then works for many similar tasks.", url: `${GUIDE}/techniques/meta-prompting` },
+                tr: { name: "Meta prompting", text: "Prompt, içeriği değil iyi bir cevabın yapısını tarif eder, boş bir form gibi. Aynı kalıp benzer birçok iş için kullanılabilir.", url: `${GUIDE}/techniques/meta-prompting`, en: true }
+            }
+        };
+        // Unknown ids give null. The card then simply shows no technique.
+        const techniqueOf = (item) => Object.hasOwn(TECHNIQUES, item.technique) ? TECHNIQUES[item.technique][lang] : null;
+        const guideLabel = (technique) => t('techniqueGuide') + (technique.en ? ' (İngilizce)' : '');
+
         const LANG_NAME = '_l';
 
         function readLang() {
@@ -387,11 +451,12 @@
                         properties: {
                             title: { type: "STRING" },
                             prompt: { type: "STRING" },
+                            technique: { type: "STRING", enum: Object.keys(TECHNIQUES) },
                             why: { type: "STRING" },
                             similar_search: { type: "STRING" },
                             category: { type: "STRING" }
                         },
-                        required: ["title", "prompt", "why", "similar_search", "category"]
+                        required: ["title", "prompt", "technique", "why", "similar_search", "category"]
                     }
                 }
             },
@@ -470,8 +535,10 @@
                 1. Write 3 to 5 distinct, actionable prompts for this goal that work well in ChatGPT. Work out the best expert role, the context, a clear task and the answer format from the goal yourself and write them into the prompt. Each prompt must be complete and ready to send: never use placeholders, blanks or square brackets, and never ask the user to fill something in. If a detail is missing, choose a sensible assumption that fits the goal, or tell ChatGPT to ask for it. Do not invent personal facts about the user.
                 2. Give each prompt a short, descriptive title.
                 3. Give each prompt a category that fits the topic (e.g., 'Learning', 'Writing', 'Planning', 'Career', 'Coding').
-                4. For each prompt, write "why": one plain sentence of at most 25 words that names the prompt technique used and why it helps with this goal.
-                5. For each prompt, write "similar_search": the topic in 2 to 4 plain English keywords, for example "learn AI agents". It is used to search forums and prompt collections. Do not add the words ChatGPT or prompt. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
+                4. For each prompt, choose "technique": the one technique from this list that the prompt really uses and that matters most for its result. Vary the techniques between the prompts where it fits the goal.
+${Object.entries(TECHNIQUES).map(([id, technique]) => `                   - ${id}: ${technique.use}`).join('\n')}
+                5. For each prompt, write "why": one plain sentence of at most 25 words for a beginner that says how this technique helps with this goal. Do not use technical terms and do not name any technique, because the app shows its name and explanation separately.
+                6. For each prompt, write "similar_search": the topic in 2 to 4 plain English keywords, for example "learn AI agents". It is used to search forums and prompt collections. Do not add the words ChatGPT or prompt. Do not name a website, author or article, and do not claim that the prompt comes from somewhere.
                 Write the title, prompt, category and why in ${t('answerLanguage')}. Write similar_search in English, because most forum posts about prompts are in English.
                 Return ONLY a valid JSON object following the provided schema.
             `;
@@ -537,6 +604,20 @@
             { icon: '📘', label: t('similarGuides'), url: searchUrl(`${item.similar_search} ChatGPT prompting guide`) },
         ];
 
+        // The technique name opens its explanation on the card, with a link to a guide.
+        function techniqueInfo(item) {
+            const technique = techniqueOf(item);
+            if (!technique) return '';
+            return `
+                <details class="technique text-sm mt-2">
+                    <summary class="py-2 text-gray-400 cursor-pointer"><span class="font-semibold text-indigo-300">🎓 ${t('techniqueLabel')}</span> <span class="text-gray-200">${technique.name}</span> <span class="technique-open whitespace-nowrap text-indigo-400 underline">${t('techniqueOpen')}</span></summary>
+                    <div class="bg-gray-800 rounded-lg p-3 mt-1 text-gray-300">
+                        <p>${technique.text}</p>
+                        <a href="${technique.url}" target="_blank" rel="noopener noreferrer" class="inline-block pt-3 pb-1 text-indigo-400 hover:underline">📖 ${guideLabel(technique)} ↗</a>
+                    </div>
+                </details>`;
+        }
+
         // --- Main Display Function ---
         function displayResults(prompts) {
             if (!prompts || prompts.length === 0) {
@@ -560,6 +641,7 @@
                             <h4 class="text-lg font-semibold text-white mt-3">${escapeHtml(item.title)}</h4>
                             <p class="text-gray-300 mt-1 whitespace-pre-wrap">${escapeHtml(item.prompt)}</p>
                             <p class="text-sm text-gray-400 mt-3"><span class="font-semibold text-indigo-300">💡 ${t('whyLabel')}</span> ${escapeHtml(item.why)}</p>
+                            ${techniqueInfo(item)}
                         </div>
                         <button class="copy-btn bg-gray-600 hover:bg-gray-500 text-gray-300 font-bold p-2 rounded-md transition duration-200 flex-shrink-0" title="${t('copyPrompt')}" aria-label="${t('copyPrompt')}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" /><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2H6z" /></svg>
@@ -606,14 +688,15 @@
 
         downloadCsvBtn.addEventListener('click', () => {
             if (currentPrompts.length === 0) return;
-            const headers = '"title","category","prompt","why","similar_search"';
+            const headers = '"title","category","prompt","technique","why","similar_search"';
             const rows = currentPrompts.map(p => {
                 const title = `"${p.title.replace(/"/g, '""')}"`;
                 const category = `"${p.category.replace(/"/g, '""')}"`;
                 const prompt = `"${p.prompt.replace(/"/g, '""')}"`;
+                const technique = `"${(techniqueOf(p)?.name ?? '').replace(/"/g, '""')}"`;
                 const why = `"${p.why.replace(/"/g, '""')}"`;
                 const similar = `"${p.similar_search.replace(/"/g, '""')}"`;
-                return [title, category, prompt, why, similar].join(',');
+                return [title, category, prompt, technique, why, similar].join(',');
             });
             const csvContent = `${headers}\n${rows.join('\n')}`;
             downloadFile('prompts.csv', csvContent, 'text/csv;charset=utf-8;');
@@ -622,6 +705,7 @@
         downloadMdBtn.addEventListener('click', () => {
             if (currentPrompts.length === 0) return;
             const mdContent = currentPrompts.map(p => {
+                const technique = techniqueOf(p);
                 return `
 ## [${p.category}] ${p.title}
 **${t('promptLabel')}**
@@ -629,7 +713,7 @@
 ${p.prompt}
 \`\`\`
 **${t('whyLabel')}** ${p.why}
-
+${technique ? `\n**${t('techniqueLabel')}** ${technique.name}. ${technique.text} [${guideLabel(technique)}](${technique.url})\n` : ''}
 **${t('similar')}** ${similarLinks(p).map(link => `[${link.label}](${link.url})`).join(' · ')}
                 `.trim();
             }).join('\n\n---\n\n');

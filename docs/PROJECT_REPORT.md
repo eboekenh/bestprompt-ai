@@ -12,6 +12,7 @@ BestPromptAI works like a prompt engineer: it turns a goal, written in plain wor
 
 - **Prompts for a goal:** 3 to 5 prompts that are ready to send. The role, context, task and answer format are derived from the goal, so there is nothing to fill in.
 - **Why it works:** one sentence per prompt, so users also learn how to write prompts.
+- **Technique explained:** the main technique of each prompt opens a short explanation and a link to a guide.
 - **Edit and run:** a prompt can be changed and answered inside the app.
 - **Similar on the internet:** each prompt links to Reddit discussions, similar prompts and guides.
 - **Export:** CSV and Markdown.
@@ -51,6 +52,16 @@ flowchart LR
 
 **Trade-off:** the results are real and current, and the feature is free. However, the app does not read the pages, so the prompts are not based on them.
 
+### Technical terms without an explanation
+
+**Problem:** the AI named techniques such as "meta prompting", but beginners did not know what they mean.
+
+**Solution:** the AI picks one of nine techniques from a fixed list. The app adds an explanation in English or Turkish and a guide link that was tested.
+
+**Alternative considered:** letting the AI write the explanation and the link. It could invent addresses, and the same technique would be explained differently each time.
+
+**Trade-off:** techniques outside the list are not shown, and the links have to be checked from time to time.
+
 ### An API key in a page without a server
 
 Everything in a static page is visible to its visitors, so a shared key cannot be hidden there. Each visitor enters their own key. It stays in the browser, is sent only to Google and can be deleted.
@@ -65,6 +76,7 @@ Model answers are text from outside and could contain code. They are escaped bef
 | --- | --- | --- |
 | Search links instead of built-in web search | Free for every visitor | One more click, pages are not analysed |
 | Own key instead of a server | No running costs, no shared secret | Visitors need a key before they can start |
+| Fixed list of techniques | Same explanation every time, no invented links | New techniques have to be added by hand |
 | One HTML file | Simple to open and deploy | Harder to test and extend as it grows |
 
 ## 6. Limits and next steps
