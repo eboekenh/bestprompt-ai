@@ -1,6 +1,6 @@
 # 🧠 BestPromptAI
 
-Your AI prompt engineer. Describe what you want to do, for example learn, write, plan or apply for a job. The app writes ChatGPT prompts for it, explains why each one works, and links to places where similar prompts are discussed. Edit a prompt, run it, or export the list as CSV or Markdown. The interface is available in English and Turkish.
+Your AI prompt engineer. Describe what you want to do, for example learn, write, plan or apply for a job. The app writes ChatGPT prompts for it, explains why each one works, and links to places where similar prompts are discussed. Edit a prompt, run it, or export the list as CSV or Markdown. The interface is available in English, Turkish and German.
 
 **Live demo:** [bestprompt-ai.netlify.app](https://bestprompt-ai.netlify.app/) · [Video, 24 seconds](docs/demo.mp4)
 

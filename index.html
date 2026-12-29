@@ -75,7 +75,7 @@
 <style id="_ltcss">#_ltbar{position:absolute;top:14px;right:16px;z-index:99999;display:flex;border-radius:8px;overflow:hidden;border:1.5px solid #6366f1;box-shadow:0 2px 10px rgba(0,0,0,.22);font-family:system-ui,sans-serif;}._ltb{padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;border:none;background:#f8fafc;color:#6366f1;transition:.15s;}._ltb.on{background:#6366f1;color:#fff;}._ltb:hover:not(.on){background:#ede9fe;}</style>
 </head>
 <body class="bg-gray-900 text-white flex items-center justify-center min-h-screen p-4 pt-16">
-<div id="_ltbar"><button class="_ltb" data-lang="tr" aria-label="Türkçe">TR</button><button class="_ltb" data-lang="en" aria-label="English">EN</button></div>
+<div id="_ltbar"><button class="_ltb" data-lang="tr" aria-label="Türkçe">TR</button><button class="_ltb" data-lang="en" aria-label="English">EN</button><button class="_ltb" data-lang="de" aria-label="Deutsch">DE</button></div>
 
     <div class="w-full max-w-4xl mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8">
         
@@ -269,6 +269,7 @@
                 techniqueLabel: "Teknik:",
                 techniqueOpen: "Bu ne demek?",
                 techniqueGuide: "Rehberi oku",
+                guideInEnglish: "İngilizce",
                 similarHint: "Bu konudaki gerçek sayfalar için Google araması açar. Sonuçlar benzer sayfalardır, bu promptun kaynağı değildir.",
                 getAnswer: "AI'dan cevap al",
                 copyPrompt: "Promptu kopyala",
@@ -293,62 +294,123 @@
                 errBlocked: "Gemini bu isteği engelledi. Lütfen metni değiştir.",
                 errEmpty: "Gemini okunamayan veya boş bir cevap gönderdi. Lütfen tekrar dene.",
                 answerLanguage: "Turkish",
+            },
+            de: {
+                heading: "BestPromptAI",
+                subtitle: "Dein <span class=\"font-semibold text-indigo-300\">AI Prompt Engineer</span>: Beschreibe dein Ziel, bekomme passende Prompts mit kurzer Erklärung und sieh, wo über ähnliche gesprochen wird.",
+                keyLabel: "Gemini API Schlüssel",
+                keyPlaceholder: "Gib deinen Gemini API Schlüssel ein",
+                save: "Speichern",
+                delete: "Löschen",
+                keyHelp: "Du nutzt deinen eigenen Schlüssel. Erstellen kannst du ihn im <a href=\"https://aistudio.google.com/app/apikey\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-indigo-400 hover:underline\">Google AI Studio</a>. Er wird nur in diesem Browser gespeichert und nur an Google gesendet. Die Anfragen zählen zu deinem eigenen Google Konto. Lösche den Schlüssel, wenn andere diesen Computer mitbenutzen.",
+                keySaved: "Der Schlüssel ist in diesem Browser gespeichert.",
+                keyNone: "Noch kein Schlüssel gespeichert.",
+                keyDeleted: "API Schlüssel gelöscht.",
+                keyMissing: "Bitte gib oben deinen Gemini API Schlüssel ein.",
+                goalLabel: "Was möchtest du tun?",
+                goalPlaceholder: "z. B. „Schnelle vegetarische Abendessen für eine Woche planen“, „Einem zwölfjährigen Kind Brüche erklären“ oder „Mich auf ein Gespräch als Product Owner vorbereiten“",
+                goalMissing: "Bitte beschreibe, was du tun möchtest.",
+                generate: "ChatGPT Prompts erstellen",
+                loading: "Die Prompts für dein Ziel werden geschrieben ...",
+                noResults: "Es sind keine Prompts entstanden. Bitte versuche es mit einem anderen Ziel.",
+                similar: "Ähnliches im Internet:",
+                similarForum: "Diskussionen auf Reddit",
+                similarWeb: "Ähnliche Prompts",
+                similarGuides: "Anleitungen",
+                whyLabel: "Warum es funktioniert:",
+                techniqueLabel: "Technik:",
+                techniqueOpen: "Was bedeutet das?",
+                techniqueGuide: "Anleitung lesen",
+                guideInEnglish: "Englisch",
+                similarHint: "Öffnet eine Google Suche nach echten Seiten zu diesem Thema. Sie sind ähnlich, aber nicht die Quelle dieses Prompts.",
+                getAnswer: "Antwort von der KI holen",
+                copyPrompt: "Prompt kopieren",
+                copyAnswer: "Antwort kopieren",
+                copied: "Kopiert",
+                copyFailed: "Kopieren nicht möglich",
+                promptLabel: "Prompt:",
+                downloadTitle: "Herunterladen",
+                downloadCsv: "Als CSV herunterladen",
+                downloadMd: "Als Markdown herunterladen",
+                error: "Fehler:",
+                modalTitle: "Prompt bearbeiten und ausführen",
+                answering: "Die Antwort wird geschrieben ...",
+                run: "Prompt ausführen",
+                close: "Schließen",
+                errKey: "Google hat diesen API Schlüssel nicht akzeptiert. Bitte prüfe ihn oder erstelle im Google AI Studio einen neuen.",
+                errQuota: "Das Limit deines Gemini API Schlüssels ist erreicht. Bitte warte kurz oder prüfe dein Kontingent im Google AI Studio.",
+                errModel: "Das Gemini Modell dieser App ist mit diesem Schlüssel nicht verfügbar.",
+                errServer: "Google Gemini ist gerade nicht erreichbar. Bitte versuche es später noch einmal.",
+                errOther: "Google hat die Anfrage abgelehnt.",
+                errNetwork: "Keine Verbindung zu Google Gemini. Bitte prüfe deine Internetverbindung.",
+                errBlocked: "Gemini hat diese Anfrage blockiert. Bitte ändere den Text.",
+                errEmpty: "Gemini hat eine leere oder unlesbare Antwort geschickt. Bitte versuche es noch einmal.",
+                answerLanguage: "German",
             }
         };
         // --- Prompt techniques ---
         // The model may only pick an id from this list. Explanations and links are fixed,
-        // so it cannot invent a technique or a broken address. "en" marks a guide without a Turkish version.
+        // so it cannot invent a technique or a broken address. "en" marks a guide in English.
         const GUIDE = 'https://www.promptingguide.ai';
         const TECHNIQUES = {
             role: {
                 use: 'the expert role is what shapes the answer most',
                 en: { name: "Role prompting", text: "The prompt tells the AI who it should be, for example a nutritionist or a recruiter. The answer then uses the knowledge, focus and tone of that role.", url: "https://learnprompting.org/docs/basics/roles" },
-                tr: { name: "Rol verme (role prompting)", text: "Prompt, AI'ya kim gibi davranacağını söyler, örneğin bir diyetisyen veya işe alım uzmanı. Cevap da o rolün bilgisine, bakış açısına ve diline göre şekillenir.", url: "https://learnprompting.org/docs/basics/roles", en: true }
+                tr: { name: "Rol verme (role prompting)", text: "Prompt, AI'ya kim gibi davranacağını söyler, örneğin bir diyetisyen veya işe alım uzmanı. Cevap da o rolün bilgisine, bakış açısına ve diline göre şekillenir.", url: "https://learnprompting.org/docs/basics/roles", en: true },
+                de: { name: "Rolle vorgeben (role prompting)", text: "Der Prompt sagt der KI, wer sie sein soll, zum Beispiel eine Ernährungsberaterin oder ein Recruiter. Die Antwort nutzt dann Wissen, Blickwinkel und Ton dieser Rolle.", url: "https://learnprompting.org/docs/basics/roles", en: true }
             },
             few_shot: {
                 use: 'the prompt contains one or more written examples of the wanted result',
                 en: { name: "Few-shot prompting", text: "The prompt shows one or more examples of the result you want. The AI copies their pattern, so you do not have to describe it in detail.", url: `${GUIDE}/techniques/fewshot` },
-                tr: { name: "Örnek gösterme (few-shot)", text: "Prompt, istenen sonucun bir veya birkaç örneğini içerir. AI bu örneklerin kalıbını izler, böylece her şeyi uzun uzun tarif etmen gerekmez.", url: `${GUIDE}/tr/techniques/fewshot` }
+                tr: { name: "Örnek gösterme (few-shot)", text: "Prompt, istenen sonucun bir veya birkaç örneğini içerir. AI bu örneklerin kalıbını izler, böylece her şeyi uzun uzun tarif etmen gerekmez.", url: `${GUIDE}/tr/techniques/fewshot` },
+                de: { name: "Beispiele zeigen (few-shot)", text: "Der Prompt enthält ein oder mehrere Beispiele für das gewünschte Ergebnis. Die KI folgt diesem Muster, deshalb musst du es nicht genau beschreiben.", url: `${GUIDE}/techniques/fewshot`, en: true }
             },
             chain_of_thought: {
                 use: 'the prompt asks to reason step by step before the final answer',
                 en: { name: "Chain of thought", text: "The prompt asks the AI to work through the problem step by step before it gives the final answer. This helps with calculations, comparisons and decisions.", url: `${GUIDE}/techniques/cot` },
-                tr: { name: "Adım adım düşünme (chain of thought)", text: "Prompt, AI'dan sonucu vermeden önce konuyu adım adım düşünmesini ister. Hesaplama, karşılaştırma ve karar verme gibi işlerde yardımcı olur.", url: `${GUIDE}/tr/techniques/cot` }
+                tr: { name: "Adım adım düşünme (chain of thought)", text: "Prompt, AI'dan sonucu vermeden önce konuyu adım adım düşünmesini ister. Hesaplama, karşılaştırma ve karar verme gibi işlerde yardımcı olur.", url: `${GUIDE}/tr/techniques/cot` },
+                de: { name: "Schritt für Schritt denken (chain of thought)", text: "Der Prompt bittet die KI, das Problem Schritt für Schritt zu durchdenken, bevor sie antwortet. Das hilft beim Rechnen, Vergleichen und Entscheiden.", url: `${GUIDE}/techniques/cot`, en: true }
             },
             task_breakdown: {
                 use: 'the prompt splits a large task into ordered parts or phases',
                 en: { name: "Task breakdown", text: "The prompt splits a big task into smaller parts with a clear order. Each part gets more attention and nothing important is skipped.", url: "https://learnprompting.org/docs/advanced/decomposition/introduction" },
-                tr: { name: "Görevi parçalara bölme", text: "Prompt, büyük bir işi sırası belli küçük parçalara ayırır. Her parçaya daha çok özen gösterilir ve önemli bir şey atlanmaz.", url: "https://learnprompting.org/docs/advanced/decomposition/introduction", en: true }
+                tr: { name: "Görevi parçalara bölme", text: "Prompt, büyük bir işi sırası belli küçük parçalara ayırır. Her parçaya daha çok özen gösterilir ve önemli bir şey atlanmaz.", url: "https://learnprompting.org/docs/advanced/decomposition/introduction", en: true },
+                de: { name: "Aufgabe zerlegen", text: "Der Prompt teilt eine große Aufgabe in kleinere Teile mit klarer Reihenfolge. Jeder Teil bekommt mehr Aufmerksamkeit und nichts Wichtiges fehlt.", url: "https://learnprompting.org/docs/advanced/decomposition/introduction", en: true }
             },
             clarifying_questions: {
                 use: 'the prompt tells ChatGPT to ask the user questions first or to interview the user',
                 en: { name: "Questions first (flipped interaction)", text: "The roles are switched: the AI asks you questions first and answers afterwards. The result fits your situation because it is not based on guesses.", url: "https://www.vanderbilt.edu/generative-ai/prompt-patterns/" },
-                tr: { name: "Önce soru sordurma (flipped interaction)", text: "Roller değişir: önce AI sana soru sorar, sonra cevap verir. Sonuç tahmine dayanmadığı için senin durumuna daha iyi uyar.", url: "https://www.vanderbilt.edu/generative-ai/prompt-patterns/", en: true }
+                tr: { name: "Önce soru sordurma (flipped interaction)", text: "Roller değişir: önce AI sana soru sorar, sonra cevap verir. Sonuç tahmine dayanmadığı için senin durumuna daha iyi uyar.", url: "https://www.vanderbilt.edu/generative-ai/prompt-patterns/", en: true },
+                de: { name: "Erst Fragen stellen lassen (flipped interaction)", text: "Die Rollen sind vertauscht: Die KI stellt dir zuerst Fragen und antwortet danach. Das Ergebnis passt zu deiner Situation, weil es nicht auf Vermutungen beruht.", url: "https://www.vanderbilt.edu/generative-ai/prompt-patterns/", en: true }
             },
             output_format: {
                 use: 'a fixed answer format such as a table, checklist or template matters most',
                 en: { name: "Output format", text: "The prompt says what the answer should look like, for example a table, a checklist or five short points. You get something you can use right away.", url: `${GUIDE}/introduction/elements` },
-                tr: { name: "Çıktı biçimi belirleme", text: "Prompt, cevabın nasıl görüneceğini söyler, örneğin tablo, kontrol listesi veya beş kısa madde. Böylece hemen kullanabileceğin bir sonuç alırsın.", url: `${GUIDE}/tr/introduction/elements` }
+                tr: { name: "Çıktı biçimi belirleme", text: "Prompt, cevabın nasıl görüneceğini söyler, örneğin tablo, kontrol listesi veya beş kısa madde. Böylece hemen kullanabileceğin bir sonuç alırsın.", url: `${GUIDE}/tr/introduction/elements` },
+                de: { name: "Ausgabeformat festlegen", text: "Der Prompt sagt, wie die Antwort aussehen soll, zum Beispiel als Tabelle, Checkliste oder fünf kurze Punkte. So kannst du das Ergebnis direkt verwenden.", url: `${GUIDE}/introduction/elements`, en: true }
             },
             specific_instructions: {
                 use: 'precise context, audience, limits or length matter most',
                 en: { name: "Specific instructions", text: "The prompt gives exact details such as audience, length, limits and context. The less the AI has to guess, the closer the answer is to what you need.", url: `${GUIDE}/introduction/tips` },
-                tr: { name: "Net ve ayrıntılı talimat", text: "Prompt; hedef kitle, uzunluk, sınırlar ve bağlam gibi ayrıntıları açıkça verir. AI ne kadar az tahmin ederse cevap ihtiyacına o kadar yakın olur.", url: `${GUIDE}/tr/introduction/tips` }
+                tr: { name: "Net ve ayrıntılı talimat", text: "Prompt; hedef kitle, uzunluk, sınırlar ve bağlam gibi ayrıntıları açıkça verir. AI ne kadar az tahmin ederse cevap ihtiyacına o kadar yakın olur.", url: `${GUIDE}/tr/introduction/tips` },
+                de: { name: "Genaue Anweisungen", text: "Der Prompt nennt genaue Angaben wie Zielgruppe, Länge, Grenzen und Kontext. Je weniger die KI raten muss, desto besser passt die Antwort.", url: `${GUIDE}/introduction/tips`, en: true }
             },
             self_review: {
                 use: 'the prompt asks to check or criticise its own draft and improve it',
                 en: { name: "Self-review (self-refine)", text: "The prompt asks the AI to write a draft, check it critically and then improve it. Weak points are found before you see the result.", url: "https://learnprompting.org/docs/advanced/self_criticism/self_refine" },
-                tr: { name: "Kendini kontrol ettirme (self-refine)", text: "Prompt, AI'dan önce bir taslak yazmasını, onu eleştirel gözle incelemesini ve sonra iyileştirmesini ister. Zayıf noktalar sen görmeden düzeltilir.", url: "https://learnprompting.org/docs/advanced/self_criticism/self_refine", en: true }
+                tr: { name: "Kendini kontrol ettirme (self-refine)", text: "Prompt, AI'dan önce bir taslak yazmasını, onu eleştirel gözle incelemesini ve sonra iyileştirmesini ister. Zayıf noktalar sen görmeden düzeltilir.", url: "https://learnprompting.org/docs/advanced/self_criticism/self_refine", en: true },
+                de: { name: "Selbst prüfen lassen (self-refine)", text: "Der Prompt lässt die KI einen Entwurf schreiben, ihn kritisch prüfen und dann verbessern. Schwachstellen fallen auf, bevor du das Ergebnis siehst.", url: "https://learnprompting.org/docs/advanced/self_criticism/self_refine", en: true }
             },
             meta_prompting: {
                 use: 'the prompt gives an abstract, reusable structure for a whole type of task instead of its content',
                 en: { name: "Meta prompting", text: "The prompt describes the structure of a good answer, like an empty form, instead of its content. The same pattern then works for many similar tasks.", url: `${GUIDE}/techniques/meta-prompting` },
-                tr: { name: "Meta prompting", text: "Prompt, içeriği değil iyi bir cevabın yapısını tarif eder, boş bir form gibi. Aynı kalıp benzer birçok iş için kullanılabilir.", url: `${GUIDE}/techniques/meta-prompting`, en: true }
+                tr: { name: "Meta prompting", text: "Prompt, içeriği değil iyi bir cevabın yapısını tarif eder, boş bir form gibi. Aynı kalıp benzer birçok iş için kullanılabilir.", url: `${GUIDE}/techniques/meta-prompting`, en: true },
+                de: { name: "Meta prompting", text: "Der Prompt beschreibt den Aufbau einer guten Antwort, wie ein leeres Formular, und nicht den Inhalt. Dasselbe Muster passt dann für viele ähnliche Aufgaben.", url: `${GUIDE}/techniques/meta-prompting`, en: true }
             }
         };
         // Unknown ids give null. The card then simply shows no technique.
         const techniqueOf = (item) => Object.hasOwn(TECHNIQUES, item.technique) ? TECHNIQUES[item.technique][lang] : null;
-        const guideLabel = (technique) => t('techniqueGuide') + (technique.en ? ' (İngilizce)' : '');
+        const guideLabel = (technique) => t('techniqueGuide') + (technique.en ? ` (${t('guideInEnglish')})` : '');
 
         const LANG_NAME = '_l';
 
@@ -356,7 +418,8 @@
             let saved = null;
             try { saved = localStorage.getItem(LANG_NAME); } catch { /* storage blocked */ }
             if (saved in TEXTS) return saved;
-            return navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en';
+            const browser = navigator.language.slice(0, 2).toLowerCase();
+            return browser in TEXTS ? browser : 'en';
         }
 
         let lang = readLang();
